@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brújula de pasados y condicionales · Chuleta Verbal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violet:#45188c;--violet2:#7c3aed;--violet3:#8b5cf6;--lilac:#f5f3ff;--lilac2:#e9d5ff;
+  --ink:#1f1a2e;--muted:#5d5670;--line:#d9d3ea;--paper:#fff;
+  --ok:#1f7a4d;--okbg:#e5f6ec;--okbd:#9bd3b3;--bad:#b42318;--badbg:#fdecea;--badbd:#f1a59d;--warn:#8a5a00;--warnbg:#fff4d6;
+  /* времена */
+  --ind:#45188c;--indbg:#efe7ff;
+  --imp:#0b5e4a;--impbg:#dff4ec;
+  --plu:#9a4a00;--plubg:#fff1df;
+  --sub:#8a1d4c;--subbg:#fde6f0;
+  --con:#164f8a;--conbg:#e2effc;
+  --pre:#55534d;--prebg:#efede6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:"Roboto Condensed",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-size:18px;line-height:1.5;
+  background-color:#fbfaff;
+  background-image:linear-gradient(#ece8f7 1px,transparent 1px),linear-gradient(90deg,#ece8f7 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tag-cv{background:#f9a8d4;color:var(--violet);font-weight:700;padding:3px 12px;border-radius:4px;letter-spacing:.5px;font-size:15px}
+.tag-vl{background:var(--violet);color:#fff;font-weight:500;padding:3px 12px;border-radius:6px;font-size:14px}
+h1{font-size:32px;margin:8px 0 2px;line-height:1.1;color:var(--violet)}
+.sub{color:var(--muted);margin:0 0 14px;font-size:18px}
+h2{font-size:26px;margin:36px 0 6px;line-height:1.15;color:var(--violet)}
+h2 .kicker{display:block;font-size:14px;font-weight:500;color:var(--violet3);letter-spacing:.6px;text-transform:uppercase;margin-bottom:2px}
+h3{font-size:21px;margin:22px 0 8px;line-height:1.2}
+p{margin:8px 0}
+em.es,.es{font-style:italic}
+b{font-weight:700}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:14px 0}
+/* навигация */
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,250,255,.96);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:15px;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.nav a.case{background:var(--violet);color:#fff;border-color:var(--violet)}
+.nav .prog{font-weight:700}
+/* перевод при наведении */
+.tr{border-bottom:1.5px dotted var(--violet3);cursor:help}
+.tr:focus{outline:2px solid var(--lilac2);border-radius:3px}
+#tip{position:absolute;z-index:100;display:none;max-width:280px;background:var(--violet);color:#fff;font-size:15px;line-height:1.3;padding:6px 10px;border-radius:8px;pointer-events:none;font-style:normal}
+/* блоки учебника */
+.box{border-radius:0;padding:10px 14px;margin:14px 0;border-left:5px solid}
+.box .bt{font-weight:700;font-size:14px;letter-spacing:.6px;text-transform:uppercase;display:block;margin-bottom:2px}
+.box.key{background:var(--lilac);border-color:var(--violet2)}.box.key .bt{color:var(--violet)}
+.box.hot{background:#fff1ef;border-color:#e5484d}.box.hot .bt{color:#b42318}
+.box.mem{background:#eefaf4;border-color:#1f9d6b}.box.mem .bt{color:#0b5e4a}
+.qs details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0}
+.qs summary{cursor:pointer;font-weight:500;list-style:none}
+.qs summary::before{content:"? ";color:var(--violet2);font-weight:700}
+.qs details[open] summary{color:var(--violet)}
+.qs details p{margin:8px 0 2px}
+/* три карточки времён */
+.tense3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.tcard{border-radius:14px;padding:12px 14px;border:1px solid transparent}
+.tcard h4{margin:0 0 4px;font-size:19px}
+.tcard .lbl{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.tcard p{font-size:16px;margin:6px 0}
+.tcard .ex{font-style:italic}
+.c-ind{background:var(--indbg);color:var(--ind)}.c-ind .ex b{color:var(--ind)}
+.c-imp{background:var(--impbg);color:var(--imp)}
+.c-plu{background:var(--plubg);color:var(--plu)}
+.c-sub{background:var(--subbg);color:var(--sub)}
+.c-con{background:var(--conbg);color:var(--con)}
+.c-pre{background:var(--prebg);color:var(--pre)}
+.tcard p,.tcard .ex{color:var(--ink)}
+/* линия времени */
+.tl-btns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.tl-btns button,.seg button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.tl-btns button.on,.seg button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.tl-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;padding-top:4px}
+.tl-band{grid-column:2/4;grid-row:1;background:var(--impbg);color:var(--imp);border-radius:10px;padding:6px 10px;font-size:15px;text-align:center;border:1.5px dashed #5fb79a}
+.tl-axis{grid-column:1/4;grid-row:2;height:4px;background:#bdb3d8;border-radius:2px;margin:6px 0;position:relative}
+.tl-axis::after{content:"";position:absolute;right:-2px;top:-5px;border-left:10px solid #bdb3d8;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.tl-ev{grid-row:3;border-radius:10px;padding:8px 10px;font-size:15px;text-align:center;position:relative}
+.tl-ev::before{content:"";position:absolute;top:-17px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:currentColor}
+.tl-ev small{display:block;font-size:13px;opacity:.85}
+.tl-ev.ind{background:var(--indbg);color:var(--ind)}
+.tl-ev.plu{background:var(--plubg);color:var(--plu);grid-column:1}
+.tl-ev.x{outline:2px solid var(--ind)}
+.tl-ev.e2{grid-column:2}.tl-ev.e3{grid-column:3}
+.tl-stage .dim{opacity:.22;transition:opacity .25s}
+.tl-stage>*{transition:opacity .25s}
+.tl-cap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:12px;font-size:16px;min-height:48px}
+/* мини-проверка */
+.quick{margin:12px 0}
+.quick .qi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.quick .qs-t{font-style:italic;margin-bottom:6px}
+.quick .opts{display:flex;gap:6px;flex-wrap:wrap}
+.quick .opts button{font:inherit;font-size:15px;border:1px solid #cfc7e4;background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+.quick .opts button.ok{background:var(--okbg);border-color:var(--okbd);color:var(--ok)}
+.quick .opts button.bad{background:var(--badbg);border-color:var(--badbd);color:var(--bad)}
+.quick .note{font-size:15px;margin-top:6px;color:var(--muted)}
+/* карта условных */
+.cmap{display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.cmap .hd{font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;line-height:1.2}
+.cmap .hd b{color:var(--ink)}
+.cmap button,.creal{font:inherit;border:2px solid transparent;border-radius:12px;padding:10px;cursor:pointer;text-align:center;line-height:1.25}
+.cmap button .nm,.creal .nm{display:block;font-size:19px;font-weight:700}
+.cmap button small,.creal small{font-size:13px}
+.cmap button.on,.creal.on{border-color:var(--violet)}
+.creal{width:100%;margin:8px 0 0;background:var(--prebg);color:var(--ink)}
+.cm-ii{background:var(--subbg);color:var(--sub)}.cm-iii{background:var(--plubg);color:var(--plu)}
+.cm-a{background:var(--conbg);color:var(--con)}.cm-b{background:var(--impbg);color:var(--imp)}
+.cdet{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:6px}
+.cdet h4{margin:0 0 8px;font-size:19px;color:var(--violet)}
+.formula{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.formula .fp{border-radius:10px;padding:6px 10px;font-size:16px}
+.formula .ar{align-self:center;font-size:22px;color:var(--violet3)}
+.strip{display:flex;gap:4px;margin:6px 0;font-size:13px}
+.strip span{flex:1;text-align:center;padding:3px;border-radius:6px;background:#f1eff8;color:var(--muted)}
+.strip span.c{background:var(--subbg);color:var(--sub);font-weight:700}
+.strip span.r{background:var(--conbg);color:var(--con);font-weight:700}
+.strip span.cr{background:linear-gradient(90deg,var(--subbg) 50%,var(--conbg) 50%);color:var(--ink);font-weight:700}
+.cdet .exs{font-style:italic;margin:4px 0}
+.cdet .ru{color:var(--muted);font-size:16px}
+/* факт / догадка */
+.prob{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:17px}
+.prob td{background:#fff;padding:8px 10px;vertical-align:top}
+.prob td:first-child{border-radius:10px 0 0 10px;color:var(--muted);font-size:14px;width:120px}
+.prob td:last-child{border-radius:0 10px 10px 0;color:var(--muted);font-size:15px}
+.prob .f{font-style:italic;transition:background .25s}
+.prob.guess .f{background:var(--conbg)}
+.prob .f b{color:var(--violet)}
+.seg{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;margin:4px 0 6px}
+.seg button{border:none}
+/* фишки предлогов и карточки реакций */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips .cp{background:#fff;border:1px solid #cfc7e4;border-radius:999px;padding:4px 12px;font-size:16px}
+.chips .cp b{color:var(--violet)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.flip{font:inherit;text-align:left;border:1px solid #cfc7e4;border-radius:12px;background:#fff;padding:10px 12px;min-height:74px;cursor:pointer;color:var(--ink)}
+.flip .es{font-weight:700;font-style:normal;color:var(--violet);display:block}
+.flip .ru{display:none;font-size:15px;margin-top:3px}
+.flip.on{background:var(--lilac)}
+.flip.on .ru{display:block}
+.flip .hint{font-size:12px;color:var(--muted)}
+.flip.on .hint{display:none}
+/* ===== дело ===== */
+.casehead{background:var(--violet);color:#fff;border-radius:18px;padding:16px 20px;margin:40px 0 10px}
+.casehead h2{color:#fff;margin:0 0 4px}
+.casehead h2 .kicker{color:#e9d5ff}
+.casehead p{margin:4px 0;color:#f3edff}
+.casehead label{display:inline-flex;align-items:center;gap:8px;font-size:15px;margin-top:6px;color:#fff}
+.casehead input{width:18px;height:18px;accent-color:#f9a8d4}
+.ex{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:16px 0}
+.ex.done{border-color:var(--okbd)}
+.exhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stage{font-size:14px;font-weight:700;color:var(--violet3);letter-spacing:.5px;text-transform:uppercase}
+.mech{font-size:13px;background:var(--lilac);color:var(--violet);border:1px solid var(--lilac2);border-radius:999px;padding:2px 10px}
+.done-badge{display:none;font-size:13px;background:var(--okbg);color:var(--ok);border-radius:999px;padding:2px 10px;font-weight:700}
+.ex.done .done-badge{display:inline-block}
+.ex h3{margin:6px 0 6px;color:var(--ink)}
+.instr{background:#faf8ff;border-left:4px solid var(--violet3);padding:8px 12px;font-size:16px;margin:8px 0 12px;color:#3a3450}
+.instr i{font-style:italic}
+.story{font-size:18px;line-height:1.95}
+.story p{margin:6px 0 10px}
+.story .who{display:block;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-top:10px;line-height:1.4}
+.story .react{background:#fff7fb;border-radius:12px;padding:6px 12px;border:1px dashed #f3b6d2}
+sup.n{font-size:11px;color:var(--violet3);font-weight:700;margin-right:1px;vertical-align:super}
+.cue{font-size:14px;color:var(--muted);white-space:nowrap}
+.cue .fn{color:#8a83a0}
+.nohints .cue .fn{display:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.bar button{font:inherit;font-size:16px;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--violet);background:var(--paper);color:var(--violet)}
+.bar button.main{background:var(--violet);color:#fff}
+.sc{margin-top:10px;min-height:22px;font-size:17px}
+.sc .err{color:var(--bad);font-size:15px}
+.razbor{background:#fbfaff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:16px}
+.razbor h4{margin:0 0 6px;font-size:16px;color:var(--violet)}
+.razbor ul{margin:0;padding-left:18px}
+.razbor li{margin:4px 0}
+.razbor li.bad b.a{color:var(--bad)}
+.razbor li b.a{color:var(--ok)}
+.perfect{background:var(--okbg);border:1px solid var(--okbd);color:var(--ok);border-radius:12px;padding:8px 14px;margin-top:10px;font-weight:700}
+/* выбор из трёх */
+.pick{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle;background:#f6f3fd;border-radius:10px;padding:2px 4px;line-height:1.3}
+.pill{font:inherit;font-size:16px;border:1px solid #cfc7e4;background:#fff;border-radius:999px;padding:2px 10px;cursor:pointer;color:var(--ink)}
+.pill.on{background:var(--lilac2);border-color:var(--violet3)}
+.pill.ok{background:var(--okbg);border-color:var(--okbd);color:var(--ok);font-weight:700}
+.pill.bad{background:var(--badbg);border-color:var(--badbd);color:var(--bad);text-decoration:line-through}
+/* банк слов */
+.slot{font:inherit;font-size:17px;min-width:92px;min-height:32px;border:none;border-bottom:2px solid var(--violet3);background:#f6f3fd;border-radius:6px 6px 0 0;padding:1px 8px;cursor:pointer;color:var(--ink);vertical-align:baseline}
+.slot.sel{outline:3px solid var(--violet2)}
+.slot.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.slot.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.slot.hot{background:var(--lilac2)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:2px dashed var(--lilac2);border-radius:14px;margin:0 0 14px;background:#fff;min-height:56px}
+.bank-wrap{position:sticky;top:44px;z-index:5;background:#fff;padding-top:4px}
+.chip{font:inherit;font-size:17px;border:1px solid #cfc7e4;background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--ink);user-select:none;-webkit-user-select:none}
+.chip.sel{outline:3px solid var(--violet2);background:var(--lilac)}
+.ghost{position:fixed;pointer-events:none;z-index:60;opacity:.92;transform:rotate(-2deg);box-shadow:0 6px 18px rgba(69,24,140,.25)}
+/* ввод */
+.tin{font:inherit;font-size:17px;border:none;border-bottom:2px solid var(--violet3);background:#f6f3fd;border-radius:6px 6px 0 0;padding:1px 6px;color:var(--ink);max-width:100%}
+.tin:focus{outline:2px solid var(--violet2)}
+.tin.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.tin.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.tin.tilde{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+/* детектор */
+.word{font:inherit;font-size:18px;border:1px solid #cfc7e4;background:#fff;border-radius:8px;padding:0 8px;cursor:pointer;color:var(--ink);line-height:1.6}
+.word.on{background:#ffe9a8;border-color:#d6a100}
+.word.found{background:var(--okbg);border-color:var(--okbd);color:var(--ok)}
+.word.found s{color:var(--bad)}
+.word.miss{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.word.false{background:var(--badbg);border-color:var(--badbd);color:var(--bad)}
+.word.fine{border-color:var(--okbd)}
+/* списки */
+select.sel{font:inherit;font-size:17px;border:1px solid #cfc7e4;border-bottom:2px solid var(--violet3);border-radius:8px;padding:2px 6px;background:#f6f3fd;color:var(--ink);max-width:100%}
+select.sel.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+select.sel.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.builder{background:#faf8ff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px}
+.builder .lbl{font-size:15px;color:var(--muted);margin-bottom:6px}
+.bline{min-height:48px;border-bottom:2px solid var(--violet3);display:flex;flex-wrap:wrap;gap:6px;padding:6px 0;margin-bottom:10px;align-items:center}
+.bline.ok{border-color:var(--ok);background:var(--okbg);border-radius:8px;padding:6px}
+.bline.bad{border-color:var(--bad);background:var(--badbg);border-radius:8px;padding:6px}
+.bline .empty{color:var(--muted);font-size:15px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{font:inherit;font-size:17px;border:1px solid #cfc7e4;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.ph{font-size:14px;background:var(--lilac);color:var(--violet);border-radius:8px;padding:2px 8px;white-space:nowrap}
+/* барабан */
+.drum{font:inherit;font-size:17px;border:1px solid #cfc7e4;border-bottom:3px solid var(--violet3);background:#f6f3fd;border-radius:8px;padding:1px 10px;cursor:pointer;color:var(--ink);min-width:110px;transition:transform .12s}
+.drum:active{transform:translateY(2px)}
+.drum .ph2{color:var(--muted);font-size:15px}
+.drum.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.drum.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.drum .spin{display:inline-block;animation:spin .22s ease-out}
+@keyframes spin{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
+/* хронология */
+.seq{display:flex;flex-direction:column;gap:8px}
+.ev{font:inherit;font-size:17px;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid #cfc7e4;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.ev .num{flex:none;width:32px;height:32px;border-radius:50%;border:2px dashed #cfc7e4;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--violet)}
+.ev.set .num{border:2px solid var(--violet);background:var(--lilac)}
+.ev.ok{background:var(--okbg);border-color:var(--okbd)}
+.ev.ok .num{border-color:var(--ok);color:var(--ok);background:#fff}
+.ev.bad{background:var(--badbg);border-color:var(--badbd)}
+.ev.bad .num{border-color:var(--bad);color:var(--bad);background:#fff}
+/* вердикт */
+.vsent{background:#faf8ff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:12px 0}
+.vsent .q{font-size:15px;color:var(--muted);margin:2px 0 6px}
+.types{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.types button{font:inherit;font-size:15px;border:1px solid #cfc7e4;background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer;color:var(--ink)}
+.types button.on{background:var(--lilac2);border-color:var(--violet3)}
+.types button.ok{background:var(--okbg);border-color:var(--okbd);color:var(--ok);font-weight:700}
+.types button.bad{background:var(--badbg);border-color:var(--badbd);color:var(--bad)}
+/* половинки */
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.mi{font:inherit;font-size:17px;text-align:left;border:1px solid #cfc7e4;background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--ink);position:relative;font-style:italic}
+.mi .pn{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-style:normal;color:#fff;margin-right:6px;vertical-align:1px}
+.mi.sel{outline:3px solid var(--violet2)}
+.mi.ok{background:var(--okbg);border-color:var(--okbd)}
+.mi.bad{background:var(--badbg);border-color:var(--badbd)}
+.mi .ty{display:block;font-size:13px;font-style:normal;color:var(--ok);font-weight:700;margin-top:2px}
+/* свободное письмо */
+.adv{background:#faf8ff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}
+.adv .to{font-weight:700}
+.adv .use{font-size:15px;color:var(--muted)}
+.adv textarea{width:100%;font:inherit;font-size:17px;border:1px solid #cfc7e4;border-radius:10px;padding:8px 10px;min-height:76px;margin:6px 0;resize:vertical}
+.adv textarea:focus{outline:2px solid var(--violet2)}
+.ck{display:flex;flex-wrap:wrap;gap:6px}
+.ck span{font-size:14px;border-radius:999px;padding:2px 10px;background:#f1eff8;color:var(--muted)}
+.ck span.on{background:var(--okbg);color:var(--ok);font-weight:700}
+.ck span.on::before{content:"✓ "}
+.model{font-style:italic;background:#fff;border:1px dashed var(--okbd);border-radius:10px;padding:6px 10px;margin-top:6px;font-size:16px}
+.foot{margin-top:28px;font-size:14px;color:var(--muted)}
+/* адаптив */
+@media (max-width:720px){
+  body{font-size:17px}
+  h1{font-size:27px}h2{font-size:23px}
+  .page,.ex{padding:14px 14px;border-radius:14px}
+  .tense3{grid-template-columns:1fr}
+  .tl-stage{grid-template-columns:1fr;padding-left:18px}
+  .tl-stage::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:4px;background:#bdb3d8;border-radius:2px}
+  .tl-axis{display:none}
+  .tl-stage>*{grid-column:1 !important;grid-row:auto !important;text-align:left}
+  .tl-ev::before{top:50%;left:-21px;margin:-7px 0 0}
+  .tl-ev.plu{order:1}.tl-ev.e2{order:2}.tl-band{order:3}.tl-ev.e3{order:4}
+  .cmap{grid-template-columns:96px repeat(2,minmax(0,1fr))}
+  .cmap button .nm{font-size:17px}
+  .story{font-size:17px;line-height:2}
+  .match{grid-template-columns:1fr}
+  .match .col.r{border-top:1px dashed var(--line);padding-top:10px}
+  .prob td:first-child{width:80px}
+  .bank-wrap{top:44px}
+  .bank{padding:8px;gap:6px}
+  .bank .chip{font-size:15px;padding:3px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="tag-cv">CHULETA VERBAL</span><span class="tag-vl">Проект verboleo.com</span></div>
+  <h1>Brújula de pasados y condicionales</h1>
+  <p class="sub">Компас прошедших и условных: учебник + дело о пропавшей статуэтке</p>
+
+  <nav class="nav" aria-label="Разделы">
+    <a href="#t1">1 · Компас прошедших</a>
+    <a href="#t2">2 · Если бы да кабы</a>
+    <a href="#t3">3 · Детектив гадает</a>
+    <a href="#t4">4 · Предлоги</a>
+    <a href="#t5">5 · Реакции</a>
+    <a href="#case" class="case">Дело · <span class="prog" id="prog">0/10</span></a>
+  </nav>
+
+  <div class="page">
+    <p>Сначала минут десять теории: это ваш компас. Потом расследование: десять заданий, и у каждого своя механика. Слова с <span class="tr" tabindex="0" data-tr="вот так выглядит подсказка">пунктирным подчёркиванием</span> — с переводом: наведите мышку или коснитесь пальцем.</p>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <section id="t1">
+    <h2><span class="kicker">Учебник · 1</span>Компас прошедших: кадр, фон и флешбэк</h2>
+    <div class="page">
+      <p>Любое расследование — это рассказ о прошлом. Для такого рассказа у испанского есть три инструмента. Представьте, что вы снимаете кино: вам нужны кадры, декорации и флешбэки.</p>
+      <div class="tense3">
+        <div class="tcard c-ind"><span class="lbl">Pretérito Indefinido</span><h4>Кадр</h4>
+          <p>Действие случилось и закончилось. Двигает сюжет вперёд: щёлк — и история на шаг дальше.</p>
+          <p class="ex">Valeria <b>subió</b> al escenario. Julián <b>llegó</b> tarde.</p>
+          <p><small>ayer, anoche, de repente, luego, después</small></p></div>
+        <div class="tcard c-imp"><span class="lbl">Pretérito Imperfecto</span><h4>Фон</h4>
+          <p>Декорации, состояние, описание, действие в процессе. Сюжет не двигает, а рисует картинку вокруг.</p>
+          <p class="ex">La caja <b>estaba</b> vacía. Julián <b>sudaba</b> muchísimo.</p>
+          <p><small>mientras, siempre, cada día, de niño</small></p></div>
+        <div class="tcard c-plu"><span class="lbl">Pluscuamperfecto</span><h4>Флешбэк</h4>
+          <p>Прошлое прошлого: случилось ещё раньше другого момента в прошлом. Формула: <b>había + participio</b>.</p>
+          <p class="ex">Cuando abrió la caja, alguien ya <b>había robado</b> el premio.</p>
+          <p><small>ya, antes, todavía no, nunca antes</small></p></div>
+      </div>
+
+      <h3>Как это выглядит на линии времени</h3>
+      <p>Нажимайте на время и смотрите, что оно делает в нашей истории.</p>
+      <div class="tl-btns" id="tlb">
+        <button data-t="ind">Indefinido · кадр</button><button data-t="imp">Imperfecto · фон</button><button data-t="plu">Pluscuamperfecto · флешбэк</button><button data-t="all" class="on">Всё вместе</button>
+      </div>
+      <div class="tl-stage" id="tls">
+        <div class="tl-band" data-k="imp">la caja <b>estaba</b> vacía · los invitados <b>miraban</b> · Julián <b>sudaba</b></div>
+        <div class="tl-axis"></div>
+        <div class="tl-ev plu" data-k="plu">alguien <b>había robado</b> la estatuilla<small>во время коктейля, раньше всего</small></div>
+        <div class="tl-ev ind e2" data-k="ind">Valeria <b>subió</b> al escenario<small>кадр 1</small></div>
+        <div class="tl-ev ind x e3" data-k="ind">Valeria <b>abrió</b> la caja<small>кадр 2 · момент X</small></div>
+      </div>
+      <div class="tl-cap" id="tlc"></div>
+
+      <div class="box mem"><span class="bt">Как вспомнить</span>Indefinido отвечает на вопрос «И что было дальше?». Imperfecto — на «А как всё выглядело?». Pluscuamperfecto — на «А что случилось ещё до этого?».</div>
+
+      <h3>Проверьте себя за 30 секунд</h3>
+      <div class="quick" data-quick="q1"></div>
+
+      <div class="qs">
+        <details><summary>А можно сказать «Alguien robó la estatuilla» вместо «había robado»?</summary>
+          <p>Можно, если просто перечислять события по порядку: <i>Alguien robó la estatuilla y después Valeria abrió la caja.</i> Но когда мы стоим в моменте «открыла коробку» и оглядываемся назад, нужен Pluscuamperfecto. Это и есть взгляд из прошлого в ещё более раннее прошлое.</p></details>
+        <details><summary>Почему «el guardia estaba dormido», а не «estuvo dormido»?</summary>
+          <p>Мы описываем, в каком состоянии нашли охранника: это фон сцены. <i>Estuvo dormido dos horas</i> — уже отрезок с границами. Так тоже бывает, но это другой рассказ: о том, сколько он проспал.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section id="t2">
+    <h2><span class="kicker">Учебник · 2</span>Если бы да кабы: условные предложения</h2>
+    <div class="page">
+      <p>В русском на все случаи жизни одно «если бы»: если бы я знал (сейчас), если бы я знал (вчера) — форма одна и та же. Испанец так не может. Он по форме глагола сразу показывает, <b>когда</b> было условие и <b>когда</b> результат. Хорошая новость: вариантов всего три плюс пара гибридов.</p>
+      <p>Первая часть фразы — условие, <i>prótasis</i> (то, что после <b>si</b>). Вторая — результат, <i>apódosis</i>.</p>
+
+      <h3>Карта условных</h3>
+      <p>Сначала решите, реально ли условие. Если да — это Tipo I. Если нет, найдите клетку: когда условие и когда результат.</p>
+      <button class="creal" data-c="I"><span class="nm">Tipo I · реальное</span><small>вполне может случиться: сейчас или потом</small></button>
+      <div class="cmap" id="cmap">
+        <div class="hd"></div>
+        <div class="hd"><span>Результат:<br><b>сейчас / потом</b></span></div>
+        <div class="hd"><span>Результат:<br><b>в прошлом</b></span></div>
+        <div class="hd"><span>Условие:<br><b>сейчас / всегда</b></span></div>
+        <button class="cm-ii" data-c="II"><span class="nm">Tipo II</span><small>нереально сейчас</small></button>
+        <button class="cm-b" data-c="B"><span class="nm">Mixto B</span><small>качество → прошлое</small></button>
+        <div class="hd"><span>Условие:<br><b>в прошлом</b></span></div>
+        <button class="cm-a" data-c="A"><span class="nm">Mixto A</span><small>прошлое → сейчас</small></button>
+        <button class="cm-iii" data-c="III"><span class="nm">Tipo III</span><small>поезд ушёл</small></button>
+      </div>
+      <div class="cdet" id="cdet"></div>
+
+      <div class="box hot"><span class="bt">Горячо: золотое правило</span>После <b>si</b> в значении «если» не бывает ни Futuro, ни Condicional.<br>❌ <s>Si tendría tiempo</s> → ✔ <b>Si tuviera tiempo</b> &nbsp;·&nbsp; ❌ <s>Si vendrá</s> → ✔ <b>Si viene</b><br><small>Но если <b>si</b> значит «ли», можно всё: <i>No sé si vendrá. Me preguntó si iría.</i></small></div>
+      <div class="box key"><span class="bt">Ключевое</span>Формы на <b>-ra</b> и <b>-se</b> взаимозаменяемы: <i>quisiera = quisiese, hubiera = hubiese</i>. А в результате Tipo III вместо <i>habría</i> можно сказать <i>hubiera</i>: <i>no habría podido = no hubiera podido</i>.</div>
+
+      <h3>Какой это тип?</h3>
+      <div class="quick" data-quick="q2"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section id="t3">
+    <h2><span class="kicker">Учебник · 3</span>Детектив гадает: Futuro и Condicional вероятности</h2>
+    <div class="page">
+      <p>Хороший детектив не говорит «я уверен», пока не уверен. Для догадок у испанского есть изящный трюк: глагол сдвигается на одну ступеньку «в будущее». И никакого «наверное» не нужно — время само всё скажет.</p>
+      <div class="seg" id="probSeg"><button data-m="f" class="on">Факт</button><button data-m="g">Догадка</button></div>
+      <table class="prob" id="prob"></table>
+      <div class="box mem"><span class="bt">Как вспомнить</span>Presente → Futuro. Perfecto → Futuro compuesto. Indefinido и Imperfecto → Condicional. Сдвиг ровно на одну ступеньку.</div>
+
+      <h3>Futuro уступки: «допустим, ты…»</h3>
+      <p><i>«<b>Serás</b> muy trabajador, pero ahora mismo pareces un falso».</i> Это не будущее и не догадка. Мы соглашаемся, чтобы тут же возразить: «Допустим, ты и трудяга, но…». После такого Futuro почти всегда идёт <b>pero</b>.</p>
+
+      <h3>Советы: «Yo que tú…»</h3>
+      <p><i>Yo que tú</i> — «на твоём месте я бы…». После него всегда Condicional: <i>Yo que tú, <b>pediría</b> perdón.</i> Мягче или строже то же самое скажут <i><b>Deberías</b> + inf.</i> и <i><b>Tendrías que</b> + inf.</i></p>
+
+      <h3>«Оно само»: se accidental</h3>
+      <p><i>Se me <b>cayó</b> la croqueta. Se me <b>olvidó</b> cerrar la puerta.</i> Испанец не говорит «я уронил», он говорит «оно у меня упало». Удобная грамматика для подозреваемых: виноват не я, виновата крокета. Глагол согласуется с тем, что упало: <i>se me cayó la llave / se me cayeron las llaves</i>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section id="t4">
+    <h2><span class="kicker">Учебник · 4</span>Глаголы с предлогами из этого дела</h2>
+    <div class="page">
+      <p>Они встретятся в расследовании. Предлог — часть глагола, запоминаем парой. Наведите на пару — увидите перевод.</p>
+      <div class="chips" id="preps"></div>
+      <div class="box hot"><span class="bt">Горячо</span><b>de + el = del</b>, <b>a + el = al</b>: <i>se dio cuenta <b>del</b> robo, renunció <b>al</b> puesto</i>. А <b>intentar</b> — без предлога: <i>intenté grabar</i>, а не <s>intenté de grabar</s>.</div>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section id="t5">
+    <h2><span class="kicker">Учебник · 5</span>Словарик реакций детектива</h2>
+    <div class="page">
+      <p>Герои дела не стесняются в эмоциях. Нажмите на карточку — она перевернётся.</p>
+      <div class="flips" id="flips"></div>
+    </div>
+  </section>
+
+  <!-- ============ ДЕЛО ============ -->
+  <div class="casehead" id="case">
+    <h2><span class="kicker">Расследование</span>El caso de la estatuilla de oro</h2>
+    <p>Anoche, en un hotel de lujo de Madrid, desapareció un premio de 30.000 euros. Cuatro sospechosos, una croqueta y un jamón desaparecido. ¿Quién fue?</p>
+    <label><input type="checkbox" id="hints" checked> Показывать ярлыки-подсказки о функции времени</label>
+  </div>
+  <div id="exs"></div>
+
+  <p class="foot">Ксения Северинова · Bla-bla E.spanish con Ksenia · blablaespanish.com · verboleo.com</p>
+</div>
+
+<script>
+/* ================= общие помощники ================= */
+const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='cv-brujula-v1';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function saveP(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function rich(s){return s.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,es,ru)=>'<span class="tr" tabindex="0" data-tr="'+esc(ru)+'">'+es+'</span>')}
+function gaps(s,fn){return s.replace(/\{\{(\d+)\}\}/g,(m,n)=>fn(+n))}
+function norm(s){return s.toLowerCase().replace(/[¡!¿?.,;:«»"()]/g,' ').replace(/\s+/g,' ').trim()}
+function deacc(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function judge(v,ans){const n=norm(v||'');if(!n)return'empty';if(ans.some(a=>norm(a)===n))return'ok';if(ans.some(a=>deacc(norm(a))===deacc(n)))return'tilde';return'bad'}
+function cue(inf,fn){return ' <span class="cue">('+inf+(fn?'<span class="fn"> · '+fn+'</span>':'')+')</span>'}
+function razbor(rows,title){if(!rows.length)return'';return '<div class="razbor"><h4>'+(title||'Разбор')+'</h4><ul>'+rows.map(r=>'<li class="'+(r.bad?'bad':'')+'"><b>['+r.n+']</b> <b class="a">'+r.a+'</b> — '+r.why+(r.note?' <i>'+r.note+'</i>':'')+'</li>').join('')+'</ul></div>'}
+
+/* ================= подсказки-переводы ================= */
+const tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);let tipFor=null;
+const canHover=matchMedia('(hover:hover)').matches;
+function showTip(el){tip.textContent=el.dataset.tr;tip.style.display='block';const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  let x=r.left+scrollX+r.width/2-tw/2;x=Math.max(8+scrollX,Math.min(x,scrollX+document.documentElement.clientWidth-tw-8));
+  let y=r.top+scrollY-th-8;if(r.top-th-8<50)y=r.bottom+scrollY+8;tip.style.left=x+'px';tip.style.top=y+'px';tipFor=el}
+function hideTip(){tip.style.display='none';tipFor=null}
+document.addEventListener('mouseover',e=>{if(!canHover)return;const t=e.target.closest('.tr');if(t)showTip(t)});
+document.addEventListener('mouseout',e=>{if(!canHover)return;if(e.target.closest('.tr'))hideTip()});
+document.addEventListener('click',e=>{const t=e.target.closest('.tr');if(t){if(tipFor===t&&!canHover)hideTip();else showTip(t)}else hideTip()},true);
+document.addEventListener('focusin',e=>{if(!canHover)return;const t=e.target.closest('.tr');if(t)showTip(t)});
+document.addEventListener('focusout',e=>{if(!canHover)return;if(e.target.closest('.tr'))hideTip()});
+addEventListener('scroll',()=>{if(tipFor&&!canHover)hideTip()},{passive:true});
+
+/* ================= учебник: линия времени ================= */
+const TLC={
+  all:'<b>Всё вместе.</b> Кадры (фиолетовые) двигают сюжет, фон (зелёный) лежит под ними, а флешбэк (оранжевый) случился раньше момента X.',
+  ind:'<b>Indefinido — кадры.</b> <i>Subió… abrió…</i> Каждый кадр — точка: случилось и закончилось. Сюжет шагает вперёд.',
+  imp:'<b>Imperfecto — фон.</b> <i>Estaba vacía, miraban, sudaba</i> — это не события, а то, что «было вокруг» в момент кадров. Без начала и конца.',
+  plu:'<b>Pluscuamperfecto — флешбэк.</b> Стоим в моменте X (<i>abrió la caja</i>) и оглядываемся: кражу совершили ещё раньше — <i>había robado</i>.'};
+function tl(k){$$('#tlb button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
+  $$('#tls [data-k]').forEach(el=>el.classList.toggle('dim',k!=='all'&&el.dataset.k!==k));$('#tlc').innerHTML=TLC[k]}
+$('#tlb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tl(b.dataset.t)});tl('all');
+
+/* ================= учебник: мини-проверки ================= */
+const QUICK={
+ q1:[
+  {s:'Cuando llegó la policía, el ladrón ya ___.',o:['había escapado','escapó','escapaba'],a:0,n:'Сначала сбежал, потом приехала полиция: флешбэк.'},
+  {s:'Los invitados ___ champán cuando se apagó la luz.',o:['bebían','bebieron','habían bebido'],a:0,n:'Пили (фон), и тут погас свет (кадр).'},
+  {s:'De repente, Valeria ___ un grito.',o:['dio','daba','había dado'],a:0,n:'De repente — кадр, щёлк!'}],
+ q2:[
+  {s:'Si tuviera dinero, me compraría un barco.',o:['Tipo I','Tipo II','Tipo III','Mixto A','Mixto B'],a:1,n:'Нереально сейчас: Imperfecto de Subjuntivo → Condicional.'},
+  {s:'Si llueve, nos quedamos en casa.',o:['Tipo I','Tipo II','Tipo III','Mixto A','Mixto B'],a:0,n:'Вполне реально: Presente → Presente.'},
+  {s:'Si hubieras estudiado, habrías aprobado.',o:['Tipo I','Tipo II','Tipo III','Mixto A','Mixto B'],a:2,n:'Всё в прошлом, поезд ушёл.'},
+  {s:'Si hubiera dormido bien, ahora no estaría tan cansada.',o:['Tipo I','Tipo II','Tipo III','Mixto A','Mixto B'],a:3,n:'Причина в прошлом (не выспалась), результат сейчас (ahora).'},
+  {s:'Si fuera más valiente, ayer le habría dicho la verdad.',o:['Tipo I','Tipo II','Tipo III','Mixto A','Mixto B'],a:4,n:'Качество «всегда» (не храбрая) → результат в прошлом (ayer).'}]};
+$$('[data-quick]').forEach(box=>{const items=QUICK[box.dataset.quick];
+  box.innerHTML=items.map((it,i)=>'<div class="qi" data-i="'+i+'"><div class="qs-t">'+it.s+'</div><div class="opts">'+it.o.map((o,j)=>'<button data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="note"></div></div>').join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b)return;const q=b.closest('.qi'),it=items[+q.dataset.i],j=+b.dataset.j;
+    $$('button',q).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(j===it.a?'ok':'bad');
+    if(j!==it.a)$$('button',q)[it.a].classList.add('ok');q.querySelector('.note').innerHTML=(j===it.a?'✓ ':'Верно: <b>'+it.o[it.a]+'</b>. ')+it.n})});
+
+/* ================= учебник: карта условных ================= */
+const CT={
+ I:{nm:'Tipo I · реальное условие',f:[['Si + Presente','c-pre'],['Presente / Futuro / ir a + inf. / Imperativo','c-ind']],
+    st:['c','cr','r'],ex:'Si Julián no <b>devuelve</b> la estatuilla hoy, la policía lo <b>detendrá</b>.',ru:'Если Хулиан не вернёт статуэтку сегодня, полиция его задержит.',
+    nt:'Условие вполне может исполниться. После si можно и Perfecto или Indefinido: <i>Si has terminado, vete. Si lo dijo, será verdad.</i>'},
+ II:{nm:'Tipo II · нереально (или маловероятно) сейчас',f:[['Si + Imperfecto de Subjuntivo (-ra / -se)','c-sub'],['Condicional Simple (-ría)','c-con']],
+    st:['','cr','r'],ex:'Si yo <b>quisiera</b> hacerle daño a Valeria, <b>renunciaría</b> a mi puesto.',ru:'Если бы я хотел навредить Валерии, я бы просто уволился.',
+    nt:'Фантазии, гипотезы, советы. Отсюда же <i>Yo que tú…</i>: <i>Yo que tú, no lo haría.</i>'},
+ III:{nm:'Tipo III · нереально в прошлом',f:[['Si + Pluscuamperfecto de Subjuntivo (hubiera / hubiese + part.)','c-sub'],['Condicional Compuesto (habría / hubiera + part.)','c-con']],
+    st:['cr','',''],ex:'Si el guardia no se <b>hubiera quedado</b> dormido, el ladrón no <b>habría podido</b> entrar.',ru:'Если бы охранник не уснул, вор бы не смог войти.',
+    nt:'Поезд ушёл: остаётся сожалеть или анализировать, что бы изменилось.'},
+ A:{nm:'Mixto A · причина в прошлом → результат сейчас',f:[['Si + hubiera + participio','c-sub'],['Condicional Simple','c-con']],
+    st:['c','r',''],ex:'Si Julián no <b>hubiera cometido</b> el robo anoche, ahora no <b>estaría</b> en este lío.',ru:'Если бы Хулиан не совершил кражу вчера, он бы сейчас не влип.',
+    nt:'Ищите слова-маркеры: <i>anoche, ayer</i> в условии и <i>ahora, hoy</i> в результате.'},
+ B:{nm:'Mixto B · качество «всегда» → результат в прошлом',f:[['Si + Imperfecto de Subjuntivo','c-sub'],['habría + participio','c-con']],
+    st:['r','c',''],ex:'Si Beto no <b>fuera</b> tan despistado, ayer no <b>habría perdido</b> la llave.',ru:'Если бы Бето не был таким рассеянным (вообще), он бы вчера не потерял ключ.',
+    nt:'Условие — постоянная черта (он вообще такой), а результат — конкретный случай в прошлом.'}};
+const STRIP={I:['раньше','сейчас','потом'],II:['раньше','сейчас','потом'],III:['раньше','сейчас','потом'],A:['раньше','сейчас','потом'],B:['раньше','сейчас','потом']};
+function strip(k){const s=CT[k].st,labels=['в прошлом','сейчас','потом'];
+  let cells;
+  if(k==='I')cells=[['',''],['c','условие'],['r','результат']];
+  if(k==='II')cells=[['',''],['cr','условие + результат'],['cr','или потом']];
+  if(k==='III')cells=[['cr','условие + результат'],['',''],['','']];
+  if(k==='A')cells=[['c','условие'],['r','результат'],['','']];
+  if(k==='B')cells=[['r','результат'],['c','условие: всегда'],['','']];
+  return '<div class="strip">'+cells.map((c,i)=>'<span class="'+c[0]+'">'+labels[i]+(c[1]?'<br>'+c[1]:'')+'</span>').join('')+'</div>'}
+function cshow(k){const c=CT[k];$$('#cmap button,.creal').forEach(b=>b.classList.toggle('on',b.dataset.c===k));
+  $('#cdet').innerHTML='<h4>'+c.nm+'</h4><div class="formula"><span class="fp '+c.f[0][1]+'">'+c.f[0][0]+'</span><span class="ar">→</span><span class="fp '+c.f[1][1]+'">'+c.f[1][0]+'</span></div>'+strip(k)+'<p class="exs">'+c.ex+'</p><p class="ru">'+c.ru+'</p><p>'+c.nt+'</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b&&CT[b.dataset.c])cshow(b.dataset.c)});cshow('I');
+
+/* ================= учебник: факт / догадка ================= */
+const PROB=[
+ ['Сейчас','Está muy cansado.','<b>Estará</b> muy cansado.','Наверное, он очень устал.'],
+ ['Сейчас','Tiene mucha hambre.','<b>Tendrá</b> mucha hambre.','Наверное, он очень голоден.'],
+ ['Только что','Ha salido por la ventana.','<b>Habrá salido</b> por la ventana.','Наверное, он вышел через окно.'],
+ ['В прошлом','Puso algo en su bebida.','<b>Pondría</b> algo en su bebida.','Наверное, он что-то подсыпал ему в напиток.'],
+ ['В прошлом','Quería despistar a la policía.','<b>Querría</b> despistar a la policía.','Наверное, он хотел сбить полицию с толку.']];
+let probMode='f';
+function prob(){$('#prob').className='prob'+(probMode==='g'?' guess':'');$('#prob').innerHTML=PROB.map(r=>'<tr><td>'+r[0]+'</td><td class="f">'+(probMode==='f'?r[1]:r[2])+'</td><td>'+(probMode==='f'?'Факт: говорю уверенно.':r[3])+'</td></tr>').join('');
+  $$('#probSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===probMode))}
+$('#probSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){probMode=b.dataset.m;prob()}});prob();
+
+/* ================= учебник: предлоги и реакции ================= */
+const PREPS=[['darse cuenta','de','заметить, осознать'],['quejarse','de','жаловаться на'],['renunciar','a','отказаться от, уволиться'],['negarse','a + inf.','отказаться (что-то делать)'],
+ ['burlarse','de','насмехаться над'],['acordarse','de','вспомнить, не забыть'],['enterarse','de','узнать (новость)'],['tratar','de + inf.','пытаться'],
+ ['probar','a + inf.','попробовать (способ)'],['intentar','+ inf.','пытаться — без предлога!'],['arrepentirse','de','раскаиваться, жалеть о'],['encargarse','de','взять на себя'],
+ ['acostumbrarse','a','привыкнуть к'],['fijarse','en','обращать внимание на'],['encontrarse','con','наткнуться на, встретить']];
+$('#preps').innerHTML=PREPS.map(p=>'<span class="cp tr" tabindex="0" data-tr="'+p[2]+'">'+p[0]+' <b>'+p[1]+'</b></span>').join('');
+const FLIPS=[['¡Alucino!','С ума сойти! Обалдеть!'],['¡Es el colmo!','Это уже слишком! Верх наглости!'],['¡Qué faena!','Вот засада! Вот неприятность!'],['¡Menudo morro!','Ну и наглость!'],
+ ['¡Vaya tela!','Ну и дела!'],['¡Ni de coña!','Да ни за что! (грубовато-разговорное)'],['Me dio un bajón','Меня это подкосило, накрыло'],['¡Qué rabia!','Как же бесит!'],
+ ['¡Tierra, trágame!','Хоть сквозь землю провалиться!'],['¡Qué corte!','Какой стыд! Как неловко!'],['¡Me sabe fatal!','Мне так неудобно! Очень жаль'],['¡Qué grima!','Какая мерзость! Бр-р!'],
+ ['En plan…','Типа… короче… (молодёжное)'],['Es superior a mí','Выше моих сил'],['Me quedé muerta','Я обомлела, остолбенела'],['¡No me digas!','Да ты что! Не может быть!'],
+ ['Menos mal que…','Хорошо ещё, что…'],['¡Qué barbaridad!','Какой кошмар! Ничего себе!'],['¡Qué pasada!','Вот это да! Круто!']];
+$('#flips').innerHTML=FLIPS.map(f=>'<button class="flip"><span class="es">'+f[0]+'</span><span class="hint">нажмите</span><span class="ru">'+f[1]+'</span></button>').join('');
+$('#flips').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('on')});
+
+/* ================= каркас упражнения ================= */
+const EXS=[];
+function updProg(){const n=EXS.filter(x=>P[x.id]).length;$('#prog').textContent=n+'/'+EXS.length}
+function shell(ex){
+  EXS.push(ex);
+  const sec=document.createElement('section');sec.className='ex'+(P[ex.id]?' done':'');sec.id=ex.id;
+  sec.innerHTML='<div class="exhead"><span class="stage">'+ex.stage+'</span><span class="mech">'+ex.mech+'</span><span class="done-badge">✓ пройдено</span></div><h3>'+ex.title+'</h3><div class="instr">'+ex.instr+'</div><div class="body"></div><div class="bar"><button class="main b-check">Проверить мои ответы</button><button class="b-show">Показать ответы и пояснения</button><button class="b-reset">Начать заново</button></div><div class="sc" aria-live="polite"></div><div class="fb"></div>';
+  const body=sec.querySelector('.body'),sc=sec.querySelector('.sc'),fb=sec.querySelector('.fb');
+  ex.redraw=()=>{body.innerHTML=ex.body();};
+  ex.root=body;
+  ex.clearFb=()=>{sc.innerHTML='';fb.innerHTML=''};
+  ex.redraw();ex.bind&&ex.bind(body);
+  sec.querySelector('.b-check').onclick=()=>{const r=ex.check();if(r.err){sc.innerHTML='<span class="err">'+r.err+'</span>';return}
+    ex.redraw();const all=r.ok===r.total;
+    sc.innerHTML='Верно <b>'+r.ok+'</b> из '+r.total+(r.extra||'');fb.innerHTML=(all?'<div class="perfect">¡Caso resuelto! Всё верно.</div>':'')+(r.fb||'');
+    if(all){P[ex.id]=1;saveP();sec.classList.add('done');updProg()}};
+  sec.querySelector('.b-show').onclick=()=>{const r=ex.show();ex.redraw();sc.innerHTML='Ответы показаны. Пройдите задание ещё раз через пару дней — без подсказок.';fb.innerHTML=r||''};
+  sec.querySelector('.b-reset').onclick=()=>{ex.reset();ex.redraw();ex.clearFb()};
+  $('#exs').appendChild(sec);
+}
+
+/* ================= механика 1: выбор из трёх ================= */
+function choiceEx(c){
+  const order={};Object.keys(c.items).forEach(n=>order[n]=shuffle(c.items[n].o.map((_,i)=>i)));
+  let sel={},checked=false,shown=false;
+  const ex=Object.assign({},c,{
+    body(){return '<div class="story">'+rich(gaps(c.text,n=>{const it=c.items[n];
+      return '<span class="pick"><sup class="n">'+n+'</sup>'+order[n].map(i=>{let cl='';const o=it.o[i];
+        if(sel[n]===i)cl='on';if((checked||shown)&&sel[n]===i)cl=i===0?'ok':'bad';if(shown&&i===0)cl='ok';
+        return '<button class="pill '+cl+'" data-g="'+n+'" data-i="'+i+'">'+o+'</button>'}).join('')+'</span>'}))+'</div>'},
+    bind(root){root.addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;sel[b.dataset.g]=+b.dataset.i;shown=false;ex.redraw()})},
+    check(){const ns=Object.keys(c.items);if(!ns.some(n=>sel[n]!=null))return{err:'Сначала выберите хотя бы один вариант'};checked=true;
+      const rows=[];let ok=0;ns.forEach(n=>{if(sel[n]===0)ok++;else if(sel[n]!=null)rows.push({n,a:c.items[n].o[0],why:c.items[n].why,bad:1})});
+      const un=ns.filter(n=>sel[n]==null).length;return{ok,total:ns.length,extra:un?' · без ответа: '+un:'',fb:razbor(rows)}},
+    show(){shown=true;checked=true;Object.keys(c.items).forEach(n=>sel[n]=0);return razbor(Object.keys(c.items).map(n=>({n,a:c.items[n].o[0],why:c.items[n].why})),'Ответы и пояснения')},
+    reset(){sel={};checked=false;shown=false}});
+  return ex}
+
+/* ================= механика 2: банк слов ================= */
+function bankEx(c){
+  let chips,fill,selChip,selSlot,checked,drag=null,dragEnd=0;
+  function init(){const words=Object.keys(c.items).map(n=>c.items[n].a).concat(c.extra);chips=shuffle(words).map((w,i)=>({id:i,w}));fill={};selChip=null;selSlot=null;checked=false}
+  init();
+  const st=n=>{if(!checked||fill[n]==null)return'';return norm(chips[fill[n]].w)===norm(c.items[n].a)?'ok':'bad'};
+  const ex=Object.assign({},c,{
+    body(){const used=new Set(Object.values(fill));
+      return '<div class="bank-wrap"><div class="bank" data-bank="1">'+chips.filter(ch=>!used.has(ch.id)).map(ch=>'<button class="chip'+(selChip===ch.id?' sel':'')+'" data-c="'+ch.id+'">'+ch.w+'</button>').join('')+(used.size===chips.length?'':'')+'</div></div>'
+      +'<div class="story">'+rich(gaps(c.text,n=>{const it=c.items[n],f=fill[n];
+        return '<sup class="n">'+n+'</sup><button class="slot '+st(n)+(selSlot===n?' sel':'')+'" data-s="'+n+'">'+(f!=null?chips[f].w:'&nbsp;')+'</button>'+cue(it.inf,it.fn)}))+'</div>'},
+    bind(root){
+      root.addEventListener('click',e=>{if(Date.now()-dragEnd<120)return;const ch=e.target.closest('.chip'),sl=e.target.closest('.slot');
+        if(ch){const id=+ch.dataset.c;if(selSlot!=null){place(id,selSlot);return}selChip=selChip===id?null:id;ex.redraw();return}
+        if(sl){const n=+sl.dataset.s;if(selChip!=null){place(selChip,n);return}
+          if(fill[n]!=null){delete fill[n];selSlot=null;ex.redraw();return}selSlot=selSlot===n?null:n;ex.redraw()}});
+      root.addEventListener('pointerdown',e=>{const ch=e.target.closest('.chip');if(!ch||e.pointerType!=='mouse')return;drag={id:+ch.dataset.c,x:e.clientX,y:e.clientY,g:null,src:ch,over:null}});
+      document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.g=drag.src.cloneNode(true);drag.g.classList.add('ghost');document.body.appendChild(drag.g);drag.src.style.opacity=.3}
+        drag.g.style.left=(e.clientX-24)+'px';drag.g.style.top=(e.clientY-18)+'px';const el=document.elementFromPoint(e.clientX,e.clientY),s=el&&el.closest('.slot');
+        if(drag.over&&drag.over!==s)drag.over.classList.remove('hot');if(s&&root.contains(s))s.classList.add('hot');drag.over=s});
+      document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.g)return;d.g.remove();dragEnd=Date.now();
+        const el=document.elementFromPoint(e.clientX,e.clientY),s=el&&el.closest('.slot');if(s&&root.contains(s))place(d.id,+s.dataset.s);else ex.redraw()})},
+    check(){const ns=Object.keys(c.items).map(Number);if(!ns.some(n=>fill[n]!=null))return{err:'Сначала разложите хотя бы одно слово'};checked=true;
+      let ok=0;const rows=[];ns.forEach(n=>{const s=st(n);if(s==='ok')ok++;else if(s==='bad')rows.push({n,a:c.items[n].a,why:c.items[n].why,bad:1})});
+      const un=ns.filter(n=>fill[n]==null).length;return{ok,total:ns.length,extra:un?' · пустых пропусков: '+un:'',fb:razbor(rows)}},
+    show(){const ns=Object.keys(c.items).map(Number);fill={};const free=chips.slice();ns.forEach(n=>{const i=free.findIndex(ch=>ch&&norm(ch.w)===norm(c.items[n].a));fill[n]=free[i].id;free[i]=null});checked=true;selChip=selSlot=null;
+      return razbor(ns.map(n=>({n,a:c.items[n].a,why:c.items[n].why})),'Ответы и пояснения')},
+    reset(){init()}});
+  function place(id,n){for(const k in fill)if(fill[k]===id)delete fill[k];fill[n]=id;selChip=null;selSlot=null;ex.redraw()}
+  return ex}
+
+/* ================= механика 3: впишите форму ================= */
+function typeEx(c){
+  let val={},stat={};
+  const ex=Object.assign({},c,{
+    body(){return '<div class="story">'+rich(gaps(c.text,n=>{const it=c.items[n],w=Math.max(...it.a.map(a=>a.length))+2;
+      return '<sup class="n">'+n+'</sup><input class="tin '+(stat[n]||'')+'" data-g="'+n+'" size="'+w+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="пропуск '+n+'" value="'+esc(val[n]||'')+'">'+cue(it.inf,it.fn)}))+'</div>'},
+    bind(root){root.addEventListener('input',e=>{const t=e.target.closest('.tin');if(!t)return;val[t.dataset.g]=t.value;t.className='tin'});
+      root.addEventListener('keydown',e=>{if(e.key==='Enter'){const ins=$$('.tin',root),i=ins.indexOf(e.target);if(i>-1&&ins[i+1])ins[i+1].focus()}})},
+    check(){const ns=Object.keys(c.items);if(!ns.some(n=>(val[n]||'').trim()))return{err:'Сначала впишите хотя бы одну форму'};
+      let ok=0;const rows=[];ns.forEach(n=>{const s=judge(val[n],c.items[n].a);stat[n]=s==='empty'?'':s;if(s==='ok')ok++;
+        else if(s==='tilde')rows.push({n,a:'форма верная, нужна тильда',why:c.items[n].a[0],bad:1});
+        else if(s==='bad')rows.push({n,a:c.items[n].a.join(' / '),why:c.items[n].why,bad:1})});
+      const un=ns.filter(n=>!(val[n]||'').trim()).length;return{ok,total:ns.length,extra:un?' · пустых: '+un:'',fb:razbor(rows)}},
+    show(){const ns=Object.keys(c.items);ns.forEach(n=>{val[n]=c.items[n].a[0];stat[n]='ok'});return razbor(ns.map(n=>({n,a:c.items[n].a.join(' / '),why:c.items[n].why})),'Ответы и пояснения')},
+    reset(){val={};stat={}}});
+  return ex}
+
+/* ================= механика 4: детектор ошибок ================= */
+function detectEx(c){
+  let mark={},checked=false,shown=false;
+  const ex=Object.assign({},c,{
+    body(){return '<div class="story">'+rich(gaps(c.text,n=>{const w=c.items[n];let cl=mark[n]?'on':'',inner=w.shown;
+      if(checked||shown){if(w.wrong&&(mark[n]||shown)){cl='found';inner='<s>'+w.shown+'</s> → '+w.fix}else if(w.wrong){cl='miss';inner=w.shown}else if(mark[n]){cl='false'}else cl='fine'}
+      return '<sup class="n">'+n+'</sup><button class="word '+cl+'" data-g="'+n+'">'+inner+'</button>'}))+'</div>'},
+    bind(root){root.addEventListener('click',e=>{const b=e.target.closest('.word');if(!b||checked||shown)return;const n=b.dataset.g;mark[n]=!mark[n];ex.redraw()})},
+    check(){const ns=Object.keys(c.items);if(!ns.some(n=>mark[n]))return{err:'Отметьте хотя бы одну ошибку'};checked=true;let ok=0;const rows=[];
+      ns.forEach(n=>{const w=c.items[n],right=!!w.wrong===!!mark[n];if(right)ok++;
+        if(w.wrong&&!mark[n])rows.push({n,a:'пропущена ошибка: '+w.fix,why:w.why,bad:1});
+        else if(!w.wrong&&mark[n])rows.push({n,a:w.shown+' — здесь всё верно',why:w.why,bad:1});
+        else if(w.wrong)rows.push({n,a:'нашли! '+w.fix,why:w.why})});
+      return{ok,total:ns.length,extra:' (верных решений «ошибка / не ошибка»). Чтобы попробовать снова, нажмите «Начать заново».',fb:razbor(rows)}},
+    show(){shown=true;Object.keys(c.items).forEach(n=>{mark[n]=!!c.items[n].wrong});return razbor(Object.keys(c.items).map(n=>{const w=c.items[n];return{n,a:w.wrong?w.shown+' → '+w.fix:w.shown+' — верно',why:w.why}}),'Ответы и пояснения')},
+    reset(){mark={};checked=false;shown=false}});
+  return ex}
+
+/* ================= механика 6: барабан ================= */
+function drumEx(c){
+  const order={};Object.keys(c.items).forEach(n=>order[n]=shuffle(c.items[n].o.map((_,i)=>i)));
+  let pos={},checked=false,spun=null;
+  const cur=n=>pos[n]==null?null:order[n][pos[n]];
+  const ex=Object.assign({},c,{
+    body(){return '<div class="story">'+rich(gaps(c.text,n=>{const it=c.items[n],i=cur(n);let cl='';if(checked&&i!=null)cl=i===0?'ok':'bad';
+      const inner=i==null?'<span class="ph2">▾ '+it.inf+'</span>':'<span class="'+(spun==n?'spin':'')+'">'+it.o[i]+'</span>';
+      return '<sup class="n">'+n+'</sup><button class="drum '+cl+'" data-g="'+n+'" aria-label="пропуск '+n+', нажмите, чтобы сменить вариант">'+inner+'</button>'+(it.fn?'<span class="cue"><span class="fn"> ('+it.fn+')</span></span>':'')}))+'</div>'},
+    bind(root){root.addEventListener('click',e=>{const b=e.target.closest('.drum');if(!b)return;const n=b.dataset.g;pos[n]=pos[n]==null?0:(pos[n]+1)%order[n].length;spun=n;checked=false;ex.redraw();spun=null;
+      const nb=root.querySelector('.drum[data-g="'+n+'"]');nb&&nb.focus()})},
+    check(){const ns=Object.keys(c.items);if(!ns.some(n=>pos[n]!=null))return{err:'Сначала покрутите хотя бы один барабан'};checked=true;let ok=0;const rows=[];
+      ns.forEach(n=>{const i=cur(n);if(i===0)ok++;else if(i!=null)rows.push({n,a:c.items[n].o[0],why:c.items[n].why,bad:1})});
+      const un=ns.filter(n=>pos[n]==null).length;return{ok,total:ns.length,extra:un?' · не выбрано: '+un:'',fb:razbor(rows)}},
+    show(){Object.keys(c.items).forEach(n=>pos[n]=order[n].indexOf(0));checked=true;return razbor(Object.keys(c.items).map(n=>({n,a:c.items[n].o[0],why:c.items[n].why})),'Ответы и пояснения')},
+    reset(){pos={};checked=false}});
+  return ex}
+
+/* ================= ДАННЫЕ ДЕЛА ================= */
+
+/* --- Введение: выбор из трёх --- */
+shell(choiceEx({id:'e1',stage:'Введение · полицейский отчёт',mech:'Механика: выбор из трёх',title:'El informe inicial del caso',
+ instr:'Прочитайте отчёт и выберите одну форму в каждом пропуске. Например: <i>Anoche Julián ___ tarde</i> → <b>llegó</b> (кадр), а не <i>llegaba</i>. Подсказка: найдите момент X — когда Валерия открыла коробку. Всё, что случилось до него, уходит во флешбэк.',
+ text:'<p>Anoche {{1}} [[la gala anual|ежегодный гала-вечер]] de la revista <i>Élite Cultural</i> en un hotel de lujo en Madrid. Al terminar la cena, la directora, Valeria Mendoza, {{2}} al escenario para entregar el premio principal: una [[estatuilla de oro macizo|статуэтка из чистого золота]] valorada en 30.000 euros.</p><p>Cuando {{3}} la [[caja de terciopelo|бархатная коробочка]] delante de trescientos invitados… ¡la caja {{4}} vacía! Alguien {{5}} la estatuilla durante el cóctel y {{6}} dentro una [[servilleta sucia con restos de croqueta|грязная салфетка с остатками крокеты]]. Nadie se {{7}} robo hasta ese momento.</p><p class="react"><span class="who">Ваша реакция</span>«¿En serio? [[¡Alucino!|Обалдеть! С ума сойти!]] Pero [[vamos a ver|погодите-ка]], ¿cómo desapareció delante de tanta gente? [[¡Es el colmo!|Это уже слишком!]]»</p>',
+ items:{
+  1:{o:['se celebró','se celebraba','se había celebrado'],why:'Кадр: гала прошла вчера и закончилась.'},
+  2:{o:['subió','subía','había subido'],why:'Кадр: поднялась на сцену — сюжет двинулся.'},
+  3:{o:['abrió','abría','había abierto'],why:'Ещё один кадр, и это наш момент X. Всё, что было раньше, — в Pluscuamperfecto.'},
+  4:{o:['estaba','estuvo','había estado'],why:'Описание: в каком состоянии была коробка. Это фон.'},
+  5:{o:['había robado','robaba','robó'],why:'Украли раньше, чем открыли коробку: прошлое прошлого.'},
+  6:{o:['había dejado','dejaba','dejó'],why:'Тоже до момента X: había + participio.'},
+  7:{o:['dio cuenta del','dio cuenta el','daba cuenta del'],why:'Кадр + управление: darse cuenta de. А de + el сливаются в del.'}}}));
+
+/* --- Этап 1: банк слов --- */
+shell(bankEx({id:'e2',stage:'Этап 1 · осмотр места',mech:'Механика: банк слов',title:'Inspección de la escena y primeras hipótesis',
+ instr:'Нажмите на слово в банке, потом на пропуск. На компьютере можно перетащить мышью. Ошиблись — нажмите на заполненный пропуск, и слово вернётся в банк. В банке есть лишние слова. Например: «наверное, он подсыпал» → <b>pondría</b> (догадка о прошлом).',
+ extra:['pondrá','quedaba','podía','probaría','estuvo','falta'],
+ text:'<p><span class="who">Pista 1 · El guardia dormido</span>El guardia de seguridad {{8}} dormido en su silla con una [[taza de manzanilla|чашка ромашкового чая]] al lado.</p><p class="react"><span class="who">Ваша гипотеза</span>«[[¡Qué faena!|Вот засада!]] Seguro que el guardia [[es un desastre|сплошное недоразумение]]. El ladrón {{9}} algo en su bebida… o tal vez el guardia {{10}} muy cansado porque trabajó [[doble turno|двойную смену]]. Si el guardia no se {{11}} dormido, el culpable no {{12}} entrar en el [[camerino|гримёрка]]».</p><p><span class="who">Pista 2 · La ventana sin salida</span>La ventana del baño de servicio {{13}} abierta, pero [[da a un patio cerrado sin salida|выходит в закрытый двор без выхода]].</p><p class="react"><span class="who">Ваша гипотеза</span>«A ver, por la ventana no salió nadie. El culpable {{14}} [[despistar|сбить с толку]] a la policía. Seguramente {{15}} escapar por ahí sin saber que el patio estaba cerrado».</p><p><span class="who">Pista 3 · El jamón desaparecido</span>En la mesa del buffet {{16}} una bandeja entera de jamón ibérico.</p><p class="react"><span class="who">Ваша гипотеза</span>«[[¡Menudo morro!|Ну и наглость!]] [[Encima de|мало того что]] robar el premio, se llevó la cena. {{17}} mucha hambre o {{18}} [[un aprovechado|любитель пожить за чужой счёт]]».</p>',
+ items:{
+  8:{a:'estaba',inf:'estar',fn:'estado en escena',why:'Описание сцены: в каком виде нашли охранника.'},
+  9:{a:'pondría',inf:'poner',fn:'hipótesis sobre el pasado',why:'Догадка о прошлом → Condicional: «наверное, подсыпал».'},
+  10:{a:'estará',inf:'estar',fn:'probabilidad en el presente',why:'Догадка о настоящем → Futuro: «наверное, он (сейчас) очень устал».'},
+  11:{a:'hubiera quedado',inf:'quedarse',fn:'Tipo III, condición',why:'Tipo III, условие: прошлое, которое уже не изменить, — hubiera + participio.'},
+  12:{a:'habría podido',inf:'poder',fn:'Tipo III, resultado',why:'Tipo III, результат в прошлом: habría + participio.'},
+  13:{a:'estaba',inf:'estar',fn:'descripción',why:'Описание: окно было открыто.'},
+  14:{a:'querría',inf:'querer',fn:'hipótesis pasada',why:'Догадка о прошлом: «наверное, хотел сбить полицию с толку». Не путайте querría (rr, Condicional) и quería (r, Imperfecto).'},
+  15:{a:'probaría a',inf:'probar + prep.',fn:'hipótesis pasada',why:'Догадка о прошлом + probar a + inf. — попробовать способ.'},
+  16:{a:'faltaba',inf:'faltar',fn:'descripción',why:'Описание: на столе не хватало подноса.'},
+  17:{a:'Tendrá',inf:'tener',fn:'probabilidad presente',why:'Догадка о настоящем (Futuro): «наверное, он голодный».'},
+  18:{a:'será',inf:'ser',fn:'probabilidad presente',why:'Догадка о настоящем: «наверное, он тот ещё халявщик».'}}}));
+
+/* --- Этап 2 · Хулиан: впишите форму --- */
+shell(typeEx({id:'e3',stage:'Этап 2 · подозреваемый 1',mech:'Механика: впишите форму',title:'Ficha 1: Julián Ferrer, el subdirector',
+ instr:'Впишите форму глагола. В скобках инфинитив и подсказка о функции. Например: (llegar · hecho puntual) → <b>llegó</b>. Где в скобках «+ prep.», впишите и предлог. Ответ без тильды не засчитывается, но я подскажу, если форма верная, а тильда потерялась. Enter — переход к следующему пропуску.',
+ text:'<p><span class="who">Datos</span>Lleva diez años esperando un [[ascenso|повышение]], pero Valeria {{19}} a otra persona la semana pasada. Anoche {{20}} tarde, {{21}} muchísimo y {{22}} una [[mancha de grasa|жирное пятно]] en la corbata.</p><p><span class="who">Declaración de Julián</span>«Es que {{23}} un [[atasco|пробка]] terrible en el centro y corrí mucho. La verdad es que [[me dio un bajón terrible|меня это страшно подкосило]] lo del ascenso, pero [[¡ni de coña|да ни за что! (грубовато)]] robaría nada! Siempre me {{24}} la falta de reconocimiento, eso sí, pero si yo {{25}} hacerle daño a Valeria, {{26}} mi puesto directamente. La mancha… [[o sea|то есть, ну]], se me {{27}} una croqueta mientras hablaba por teléfono».</p><p class="react"><span class="who">Ваша реакция</span>«[[¡Vaya tela!|Ну и дела!]] [[Al fin y al cabo|в конце концов]], tenías un motivo claro. {{28}} muy trabajador, pero ahora mismo pareces [[un falso|притворщик]]».</p>',
+ items:{
+  19:{a:['contrató'],inf:'contratar',fn:'acción puntual',why:'Кадр: наняла на прошлой неделе.'},
+  20:{a:['llegó'],inf:'llegar',fn:'acción puntual',why:'Кадр: пришёл поздно.'},
+  21:{a:['sudaba'],inf:'sudar',fn:'en proceso',why:'Фон: как он выглядел, процесс.'},
+  22:{a:['tenía'],inf:'tener',fn:'estado',why:'Состояние, описание: было пятно.'},
+  23:{a:['había'],inf:'haber',fn:'descripción',why:'Фон: какая была ситуация на дорогах. Hay → había, всегда в единственном числе.'},
+  24:{a:['quejo de'],inf:'quejarse + prep.',fn:'hábito presente',why:'Привычка в настоящем + quejarse de.'},
+  25:{a:['quisiera','quisiese'],inf:'querer',fn:'Tipo II, condición',why:'Tipo II, условие: Imperfecto de Subjuntivo. После si — никакого Condicional.'},
+  26:{a:['renunciaría a'],inf:'renunciar + prep.',fn:'Tipo II, resultado',why:'Tipo II, результат: Condicional + renunciar a.'},
+  27:{a:['cayó'],inf:'caer',fn:'hecho puntual accidental',why:'Se accidental: se me cayó — «оно само упало». Кадр → Indefinido.'},
+  28:{a:['Serás'],inf:'ser',fn:'Futuro de concesión',why:'Futuro уступки: «Допустим, ты трудяга, но…».'}}}));
+
+/* --- Этап 2 · Кармен: детектор --- */
+shell(detectEx({id:'e4',stage:'Этап 2 · подозреваемая 2',mech:'Механика: детектор ошибок',title:'Ficha 2: Carmen Soler, la exsocia',
+ instr:'Кармен нервничает и путается. В тексте 8 выделенных глаголов, в части из них ошибка. Нажмите на те, где ошибка; нажмёте ещё раз — отметка снимется. Например: <i>se niega de pagar</i> — ошибка, нужно <i>se niega a pagar</i>. Осторожно: не всё, что выглядит подозрительно, неверно.',
+ text:'<p><span class="who">Datos</span>Valeria le debe 25.000 euros desde hace dos años y nunca se los {{29}}. Carmen es una mujer muy elegante, pero ayer {{30}} furiosa y {{31}} [[a gritos|на повышенных тонах]] con Valeria en el pasillo.</p><p><span class="who">Declaración de Carmen</span>«[[¡Es el colmo!|Это уже слишком!]] Esa mujer es una [[tacaña|скупердяйка]] y una [[caradura|нахалка]]. Llevo dos años pidiéndole mi dinero, pero ella siempre se {{32}} pagar. Encima ayer se {{33}} mí delante de todos. [[¡Qué rabia!|Как же бесит!]] Si yo {{34}} la llave del camerino anoche, tal vez {{35}} mi deuda [[por las buenas|по-хорошему]], pero te juro que no toqué su estatuilla».</p><p class="react"><span class="who">Ваша реакция</span>«Totalmente comprensible tu enfado, Carmen. [[Ya ves|сама видишь]], Valeria es [[una aprovechada|та ещё пройдоха]], pero tú {{36}} la oportunidad perfecta para [[vengarte|отомстить]]».</p>',
+ items:{
+  29:{shown:'devolvía',wrong:1,fix:'devolvió / ha devuelto',why:'Деньги так и не вернули — это факт, а не фон. Подойдёт Indefinido, а раз долг висит до сих пор, в Испании естественнее ha devuelto.'},
+  30:{shown:'estaba',why:'Состояние: была в ярости — фон. Верно.'},
+  31:{shown:'discutió',why:'Кадр: поругалась в коридоре. Верно.'},
+  32:{shown:'niega de',wrong:1,fix:'niega a',why:'Negarse a + inf.: se niega a pagar.'},
+  33:{shown:'burló a',wrong:1,fix:'burló de',why:'Burlarse de alguien: se burló de mí.'},
+  34:{shown:'tendría',wrong:1,fix:'hubiera tenido',why:'Золотое правило: после si нет Condicional. Условие в прошлом (anoche) → Tipo III: hubiera tenido.'},
+  35:{shown:'habría cobrado',why:'Tipo III, результат: habría + participio. Верно.'},
+  36:{shown:'tendrías',why:'Condicional вероятности в прошлом: «у тебя, наверное, была отличная возможность». Верно — и это ловушка!'}}}));
+
+/* --- Этап 2 · Бето: списки + конструктор --- */
+(function(){
+ const S={37:{o:['Tenía','Tuvo','Ha tenido'],inf:'tener',fn:'descripción',why:'Описание ситуации: ключ был у него.'},
+  38:{o:['estaba','estuvo','estará'],inf:'estar',fn:'acción en desarrollo',why:'Действие в процессе: estaba repartiendo.'},
+  39:{o:['acordé de cerrar','acordé cerrar','acordaba de cerrar'],inf:'acordarse + prep. + cerrar',fn:'hecho puntual',why:'Один конкретный случай → Indefinido; acordarse de + inf.'},
+  40:{o:['cayó','caía','cayeron'],inf:'caer',fn:'hecho puntual',why:'Se accidental, кадр: se me cayó la llave (ключ один — единственное число).'},
+  41:{o:['volví','volvía','había vuelto'],inf:'volver',fn:'hecho puntual',why:'Кадр: вернулся за ключом.'},
+  44:{o:['has hecho','hacías','habías hecho'],inf:'hacer',fn:'Pretérito Perfecto',why:'Pretérito Perfecto: последствия видны прямо сейчас.'}};
+ const order={};Object.keys(S).forEach(n=>order[n]=shuffle(S[n].o.map((_,i)=>i)));
+ const TILES=['Si','no','fuera','tan despistado,','ayer','no','habría pasado','todo este lío.','era','sería','pasaría','hubiera sido'];
+ const OK=['si no fuera tan despistado ayer no habría pasado todo este lío','ayer no habría pasado todo este lío si no fuera tan despistado'];
+ const MODEL='Si no fuera tan despistado, ayer no habría pasado todo este lío.';
+ let sel={},line=[],tOrder=shuffle(TILES.map((_,i)=>i)),checked=false,shown=false;
+ const bOk=()=>OK.includes(norm(line.map(i=>TILES[i]).join(' ')));
+ const text='<p><span class="who">Datos</span>Es su primer día trabajando en este hotel. Tiene fama de ser un poco desastre y muy [[torpe|неуклюжий]]. {{37}} la [[llave maestra|ключ, который открывает все двери]] de todos los salones porque {{38}} [[repartiendo bandejas|разносил подносы]].</p><p><span class="who">Declaración de Beto</span>«[[¡Tierra, trágame!|Хоть сквозь землю провалиться!]] [[¡Qué corte!|Какой стыд!]] La verdad es que soy un [[patoso|растяпа]] y un [[metepatas|человек, который вечно ляпнет невпопад]]… No me {{39}} la puerta del pasillo y se me {{40}} la llave al suelo. Cuando {{41}} a buscarla ya no estaba. <span class="ph">[42–43] → соберите фразу в конструкторе ниже</span> Y lo del jamón… es que tenía muchísima hambre y lo escondí detrás de una cortina. [[¡Me sabe fatal!|Мне так неловко!]]»</p><p class="react"><span class="who">Ваша реакция</span>«[[¡Qué barbaridad!|Какой кошмар!]] Eres [[un informal|ненадёжный человек]] y un desastre, Beto. ¡[[Menuda faena|ну и свинью ты подложил]] le {{44}} al hotel!»</p>';
+ const ex={id:'e5',stage:'Этап 2 · подозреваемый 3',mech:'Механика: списки + конструктор фразы',title:'Ficha 3: Beto Rivas, el camarero extra',
+  instr:'Выберите форму в каждом списке. А фразу [42–43] соберите в конструкторе: нажимайте на плитки по порядку. Лишние плитки не нужны. Нажмёте на плитку в собранной фразе — она вернётся обратно. Тип фразы — Mixto B: постоянное качество → результат в прошлом.',
+  body(){const used=new Set(line);let h='<div class="story">'+rich(gaps(text,n=>{const it=S[n];let cl='';if((checked||shown)&&sel[n]!=null)cl=sel[n]===0?'ok':'bad';
+    return '<sup class="n">'+n+'</sup><select class="sel '+cl+'" data-g="'+n+'" aria-label="пропуск '+n+'"><option value="">— '+it.inf+' —</option>'+order[n].map(i=>'<option value="'+i+'"'+(sel[n]===i?' selected':'')+'>'+it.o[i]+'</option>').join('')+'</select>'+(it.fn?'<span class="cue"><span class="fn"> ('+it.fn+')</span></span>':'')}))+'</div>';
+   const bcl=(checked||shown)&&line.length?(bOk()?'ok':'bad'):'';
+   h+='<div class="builder"><div class="lbl"><b>[42–43]</b> Бето: «Если бы я не был таким рассеянным, вчера не случилось бы всей этой неразберихи».</div><div class="bline '+bcl+'">'+(line.length?line.map((i,k)=>'<button class="tile" data-k="'+k+'">'+TILES[i]+'</button>').join(''):'<span class="empty">Нажимайте на плитки ниже…</span>')+'</div><div class="tiles">'+tOrder.filter(i=>!used.has(i)).map(i=>'<button class="tile" data-t="'+i+'">'+TILES[i]+'</button>').join('')+'</div></div>';
+   return h},
+  bind(root){root.addEventListener('change',e=>{const s=e.target.closest('select.sel');if(!s)return;sel[s.dataset.g]=s.value===''?undefined:+s.value;s.className='sel';checked=false;shown=false});
+   root.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;if(t.dataset.t!=null)line.push(+t.dataset.t);else line.splice(+t.dataset.k,1);checked=false;shown=false;ex.redraw()})},
+  check(){const ns=Object.keys(S);if(!ns.some(n=>sel[n]!=null)&&!line.length)return{err:'Сначала выберите хотя бы одну форму'};checked=true;let ok=0;const rows=[];
+   ns.forEach(n=>{if(sel[n]===0)ok++;else if(sel[n]!=null)rows.push({n,a:S[n].o[0],why:S[n].why,bad:1})});
+   if(bOk())ok++;else if(line.length)rows.push({n:'42–43',a:MODEL,why:'Mixto B: постоянное качество (вообще рассеянный) → Imperfecto de Subjuntivo; результат вчера → habría + participio.',bad:1});
+   return{ok,total:ns.length+1,fb:razbor(rows)}},
+  show(){shown=true;checked=true;Object.keys(S).forEach(n=>sel[n]=0);line=[0,1,2,3,4,5,6,7];
+   return razbor(Object.keys(S).map(n=>({n,a:S[n].o[0],why:S[n].why})).concat([{n:'42–43',a:MODEL,why:'Mixto B: качество «всегда» → результат в прошлом. Можно и наоборот: Ayer no habría pasado todo este lío si no fuera tan despistado.'}]),'Ответы и пояснения')},
+  reset(){sel={};line=[];tOrder=shuffle(TILES.map((_,i)=>i));checked=false;shown=false}};
+ shell(ex)})();
+
+/* --- Этап 2 · Софья: барабан --- */
+shell(drumEx({id:'e6',stage:'Этап 2 · подозреваемая 4',mech:'Механика: барабан',title:'Ficha 4: Sofía Koval, la influencer',
+ instr:'Нажимайте на пропуск — варианты будут сменяться, как на барабане. Остановитесь на верном. Например: (publicar) → <i>publicaba</i> → <i>había publicado</i> → <b>publicó</b>. Когда все барабаны выставлены, проверьте.',
+ text:'<p><span class="who">Datos</span>Tiene dos millones de [[seguidores|подписчиков]]. Siempre [[graba todo en directo|снимает всё в прямом эфире]] y le encanta el lujo. Ayer {{45}} un vídeo desde el baño diciendo que la fiesta {{46}} [[un aburrimiento mortal|смертная скука]] y la comida {{47}} asco.</p><p><span class="who">Declaración de Sofía</span>«A ver, el catering era horrible, ¡[[qué grima|какая мерзость]] y qué asco de comida! [[En plan|типа (молодёжное)]], no podía comer eso, [[es superior a mí|выше моих сил]]. Fui al baño a [[retocarme el maquillaje|подправить макияж]] y me {{48}} [[muerta|me quedé muerta — я обомлела]] cuando vi a alguien salir corriendo con una caja bajo el brazo. {{49}} su cara, pero iba demasiado rápido. ¡Eso sí, llevaba una corbata manchada! Si no {{50}} al baño en ese preciso instante, nadie se {{51}} quién fue».</p><p class="react"><span class="who">Ваша реакция</span>«[[¡No me digas!|Да ты что!]] [[Menos mal que|хорошо ещё, что]] estabas grabando allí. Aunque {{52}} un poco [[prepotente|высокомерная]] y [[bocazas|болтушка]] en redes, nos acabas de dar la clave».</p>',
+ items:{
+  45:{o:['publicó','publicaba','había publicado'],inf:'publicar',fn:'hecho puntual',why:'Кадр: вчера опубликовала.'},
+  46:{o:['era','fue','es'],inf:'ser',fn:'descripción',why:'Описание внутри пересказа: вечеринка была скучной — фон.'},
+  47:{o:['daba','dio','da'],inf:'dar',fn:'descripción',why:'Тоже описание: еда была отвратительной.'},
+  48:{o:['quedé','quedaba','había quedado'],inf:'quedarse',fn:'hecho puntual',why:'Кадр: в тот момент я обомлела.'},
+  49:{o:['Intenté grabar','Intenté de grabar','Intentaba a grabar'],inf:'intentar + grabar',fn:'hecho puntual',why:'Intentar + inf. — без предлога! Одна попытка → Indefinido.'},
+  50:{o:['hubiera entrado','habría entrado','entraba'],inf:'entrar',fn:'Tipo III, condición',why:'Tipo III, условие: после si — hubiera + participio, не habría.'},
+  51:{o:['habría enterado de','habría enterado','enteraría de'],inf:'enterarse + prep.',fn:'Tipo III, resultado',why:'Tipo III, результат + enterarse de. Можно и hubiera enterado de.'},
+  52:{o:['eres','fueras','serías'],inf:'ser',fn:'concesiva real',why:'Aunque + Indicativo: Софья правда такая, это факт. Aunque seas тоже возможно, но с оттенком «пусть даже».'}}}));
+
+/* --- Этап 3: хронология --- */
+(function(){
+ const EV=['Beto perdió la llave maestra en el pasillo.','Julián se encontró con la llave.','Julián entró en el camerino y robó la estatuilla.','Dejó en la caja una servilleta con restos de croqueta.','Trató de escapar por la ventana del baño de servicio.','Volvió corriendo y Sofía lo vio con la corbata manchada.','Valeria abrió la caja vacía delante de los invitados.'];
+ let ord=shuffle(EV.map((_,i)=>i)),num=[],checked=false;
+ const ex={id:'e7',stage:'Этап 3 · реконструкция',mech:'Механика: восстановите порядок',title:'¿Cómo pasó todo?',
+  instr:'Восстановите, как всё было на самом деле. Нажимайте на события по порядку: первое, второе… Нажмёте на событие с номером — номер снимется, а следующие сдвинутся. Подсказки — в показаниях Бето и Софьи.',
+  body(){return '<div class="seq">'+ord.map(i=>{const k=num.indexOf(i);let cl=k>-1?'set':'';if(checked&&k>-1)cl+=k===i?' ok':' bad';
+    return '<button class="ev '+cl+'" data-i="'+i+'"><span class="num">'+(k>-1?k+1:'')+'</span><span>'+EV[i]+'</span></button>'}).join('')+'</div>'},
+  bind(root){root.addEventListener('click',e=>{const b=e.target.closest('.ev');if(!b)return;const i=+b.dataset.i,k=num.indexOf(i);if(k>-1)num.splice(k,1);else num.push(i);checked=false;ex.redraw()})},
+  check(){if(!num.length)return{err:'Сначала пронумеруйте хотя бы одно событие'};checked=true;const ok=num.filter((i,k)=>i===k).length;
+   return{ok,total:EV.length,extra:num.length<EV.length?' · без номера: '+(EV.length-num.length):'',fb:ok<EV.length?razbor([{n:'1–7',a:'подсказка',why:'Начните с того, что случилось раньше всего: что потерял Бето? Закончите моментом X — когда Валерия открыла коробку.',bad:1}]):''}},
+  show(){num=EV.map((_,i)=>i);checked=true;return '<div class="razbor"><h4>Как всё было</h4><ol>'+EV.map(e=>'<li>'+e+'</li>').join('')+'</ol></div>'},
+  reset(){num=[];ord=shuffle(EV.map((_,i)=>i));checked=false}};
+ shell(ex)})();
+
+/* --- Этап 3: вердикт --- */
+(function(){
+ const TY=['Tipo I','Tipo II','Tipo III','Mixto A','Mixto B'];
+ const G={53:{a:['encontró'],inf:'encontrarse',fn:'hecho puntual',why:'Кадр: наткнулся на ключ.'},
+  54:{a:['había perdido'],inf:'perder',fn:'anterior a encontrarla',why:'Потерял раньше, чем Хулиан нашёл: Pluscuamperfecto.'},
+  55:{a:['trató de'],inf:'tratar + prep.',fn:'hecho puntual',why:'Tratar de + inf. = intentar. Кадр.'},
+  56:{a:['devuelve'],inf:'devolver',fn:'condición',why:'Tipo I: реальное условие → после si Presente.'},
+  57:{a:['detendrá','va a detener'],inf:'detener',fn:'resultado',why:'Tipo I, результат: Futuro (или ir a + inf.).'},
+  58:{a:['hubiera cometido','hubiese cometido'],inf:'cometer',fn:'causa pasada',why:'Mixto A: причина в прошлом (anoche) → hubiera + participio.'},
+  59:{a:['estaría'],inf:'estar',fn:'efecto presente',why:'…а результат сейчас (ahora mismo) → Condicional Simple.'}};
+ const SENT=[{t:'Si Julián no {{56}} la estatuilla hoy mismo, la policía lo {{57}} delante de toda la [[redacción|редакция]].',ty:0,why:'Вполне реально: вернёт или нет — решится сегодня.'},
+  {t:'Si Julián no {{58}} este robo anoche, ahora mismo no {{59}} [[metido en semejante problema judicial|втянут в такие проблемы с законом]].',ty:3,why:'Причина вчера (anoche), результат сейчас (ahora mismo).'}];
+ let val={},stat={},tsel={},checked=false;
+ const inp=n=>{const it=G[n],w=Math.max(...it.a.map(a=>a.length))+2;return '<sup class="n">'+n+'</sup><input class="tin '+(stat[n]||'')+'" data-g="'+n+'" size="'+w+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="пропуск '+n+'" value="'+esc(val[n]||'')+'">'+cue(it.inf,it.fn)};
+ const ex={id:'e8',stage:'Этап 3 · вердикт',mech:'Механика: тип условия + форма',title:'El veredicto del detective',
+  instr:'Впишите формы в рассказ детектива. В двух последних фразах сначала определите тип условного предложения, потом впишите обе формы. Например: <i>Si llueve, ___ (quedarse) en casa</i> → Tipo I → <b>nos quedamos</b>.',
+  body(){let h='<div class="story">'+rich(gaps('<p>«¡Por fin lo tengo claro! El culpable es Julián. Primero, se {{53}} con la llave maestra que Beto {{54}} en el pasillo. Luego, entró en el camerino, robó el premio y dejó su servilleta con croqueta. Después, {{55}} escapar por la ventana del baño de servicio, pero como daba a un patio cerrado, tuvo que volver corriendo, momento en el que Sofía lo vio con la corbata manchada».</p>',inp))+'</div>';
+   SENT.forEach((s,k)=>{h+='<div class="vsent"><div class="q">Фраза '+(k+1)+'. Какой это тип?</div><div class="types">'+TY.map((t,j)=>{let cl=tsel[k]===j?'on':'';if(checked&&tsel[k]===j)cl=j===s.ty?'ok':'bad';return '<button data-k="'+k+'" data-j="'+j+'" class="'+cl+'">'+t+'</button>'}).join('')+'</div><div class="story">'+rich(gaps(s.t,inp))+'</div></div>'});
+   return h+'<p class="story">«¡[[Qué pasada de plan|какой крутой план]], pero qué desastre de ejecución!»</p>'},
+  bind(root){root.addEventListener('input',e=>{const t=e.target.closest('.tin');if(!t)return;val[t.dataset.g]=t.value;t.className='tin'});
+   root.addEventListener('click',e=>{const b=e.target.closest('.types button');if(!b)return;tsel[b.dataset.k]=+b.dataset.j;checked=false;ex.redraw()});
+   root.addEventListener('keydown',e=>{if(e.key==='Enter'){const ins=$$('.tin',root),i=ins.indexOf(e.target);if(i>-1&&ins[i+1])ins[i+1].focus()}})},
+  check(){const ns=Object.keys(G);if(!ns.some(n=>(val[n]||'').trim())&&tsel[0]==null&&tsel[1]==null)return{err:'Сначала впишите хотя бы одну форму или выберите тип'};checked=true;let ok=0;const rows=[];
+   ns.forEach(n=>{const s=judge(val[n],G[n].a);stat[n]=s==='empty'?'':s;if(s==='ok')ok++;else if(s==='tilde')rows.push({n,a:'форма верная, нужна тильда',why:G[n].a[0],bad:1});else if(s==='bad')rows.push({n,a:G[n].a.join(' / '),why:G[n].why,bad:1})});
+   SENT.forEach((s,k)=>{if(tsel[k]===s.ty)ok++;else if(tsel[k]!=null)rows.push({n:'фраза '+(k+1),a:TY[s.ty],why:s.why,bad:1})});
+   return{ok,total:ns.length+2,fb:razbor(rows)}},
+  show(){Object.keys(G).forEach(n=>{val[n]=G[n].a[0];stat[n]='ok'});SENT.forEach((s,k)=>tsel[k]=s.ty);checked=true;
+   return razbor(Object.keys(G).map(n=>({n,a:G[n].a.join(' / '),why:G[n].why})).concat(SENT.map((s,k)=>({n:'фраза '+(k+1),a:TY[s.ty],why:s.why}))),'Ответы и пояснения')},
+  reset(){val={};stat={};tsel={};checked=false}};
+ shell(ex)})();
+
+/* --- Этап 3: половинки --- */
+(function(){
+ const PAIRS=[['Si el guardia no se hubiera quedado dormido,','el ladrón no habría podido entrar en el camerino.','Tipo III'],
+  ['Si yo quisiera hacerle daño a Valeria,','renunciaría a mi puesto directamente.','Tipo II'],
+  ['Si Beto no fuera tan despistado,','ayer no habría perdido la llave.','Mixto B'],
+  ['Si Julián no hubiera robado la estatuilla,','ahora no estaría en comisaría.','Mixto A'],
+  ['Si Julián no devuelve la estatuilla hoy,','la policía lo detendrá.','Tipo I'],
+  ['Si encuentras más pistas,','mándame un mensaje enseguida.','Tipo I + Imperativo']];
+ const COL=['#7c3aed','#0b8a68','#c2410c','#be185d','#1d6fc2','#6b6b28'];
+ let lo=shuffle(PAIRS.map((_,i)=>i)),ro=shuffle(PAIRS.map((_,i)=>i)),link={},selL=null,checked=false;
+ const pairNo=l=>Object.keys(link).map(Number).sort((a,b)=>lo.indexOf(a)-lo.indexOf(b)).indexOf(l);
+ const ex={id:'e9',stage:'Этап 3 · половинки',mech:'Механика: соедините пары',title:'Condiciones y consecuencias',
+  instr:'Нажмите на начало фразы слева, затем на подходящее окончание справа — пара получит общий номер и цвет. Чтобы разорвать пару, нажмите на начало ещё раз. Подсказка: смотрите на время в обеих половинках и на маркеры <i>ayer, ahora, hoy</i>.',
+  body(){const rInv={};for(const l in link)rInv[link[l]]=+l;
+   const badge=l=>{const k=lo.indexOf(l);return '<span class="pn" style="background:'+COL[k]+'">'+(k+1)+'</span>'};
+   const L=lo.map(i=>{let cl=selL===i?'sel':'';if(checked&&link[i]!=null)cl=link[i]===i?'ok':'bad';return '<button class="mi '+cl+'" data-l="'+i+'">'+(link[i]!=null||selL===i?badge(i):'')+PAIRS[i][0]+(checked&&link[i]===i?'<span class="ty">'+PAIRS[i][2]+'</span>':'')+'</button>'}).join('');
+   const R=ro.map(j=>{const l=rInv[j];let cl='';if(checked&&l!=null)cl=l===j?'ok':'bad';return '<button class="mi '+cl+'" data-r="'+j+'">'+(l!=null?badge(l):'')+PAIRS[j][1]+'</button>'}).join('');
+   return '<div class="match"><div class="col">'+L+'</div><div class="col r">'+R+'</div></div>'},
+  bind(root){root.addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;checked=false;
+   if(b.dataset.l!=null){const i=+b.dataset.l;if(link[i]!=null){delete link[i];selL=null}else selL=selL===i?null:i;ex.redraw();return}
+   const j=+b.dataset.r;if(selL==null){for(const l in link)if(link[l]===j){delete link[l]}ex.redraw();return}
+   for(const l in link)if(link[l]===j)delete link[l];link[selL]=j;selL=null;ex.redraw()})},
+  check(){if(!Object.keys(link).length)return{err:'Сначала соедините хотя бы одну пару'};checked=true;const ok=PAIRS.filter((_,i)=>link[i]===i).length;
+   const rows=PAIRS.map((p,i)=>link[i]!=null&&link[i]!==i?{n:'пара',a:p[0]+' '+p[1],why:p[2],bad:1}:null).filter(Boolean);
+   return{ok,total:PAIRS.length,fb:razbor(rows,'Верные пары для ошибок')}},
+  show(){link={};PAIRS.forEach((_,i)=>link[i]=i);checked=true;selL=null;return razbor(PAIRS.map(p=>({n:p[2],a:p[0]+' '+p[1],why:''})).map(r=>({n:r.n,a:r.a,why:'✓'})),'Все пары')},
+  reset(){link={};selL=null;checked=false;lo=shuffle(PAIRS.map((_,i)=>i));ro=shuffle(PAIRS.map((_,i)=>i))}};
+ shell(ex)})();
+
+/* --- Этап 4: советы --- */
+(function(){
+ const A=[{to:'A Julián (el culpable)',use:'«Yo que tú…» + arrepentirse de / pedir perdón',
+   ck:[['«Yo que tú»',/yo que t[uú]/],['Condicional (-ría)',/[a-záéíóúñ]+r[ií]a(?![a-záéíóúñ])/],['arrepentirse de',/arrep[ií]?[eé]nt[a-záéíóúñ]*\s+del?(?![a-záéíóúñ])/],['pedir perdón',/(p[ií]d|ped)[a-záéíóúñ]*\s+(el\s+)?perd[oó]n/]],
+   m:'Yo que tú, me arrepentiría de verdad de lo que has hecho y le pediría perdón a Valeria delante de toda la redacción.'},
+  {to:'A Valeria (la directora)',use:'«Tendrías que…» + encargarse de / pagar a',
+   ck:[['«Tendrías que»',/tendr[ií]as\s+que/],['encargarse de',/enc[aá]rg[a-záéíóúñ]*\s+del?(?![a-záéíóúñ])/],['pagar a',/p[aá]g[a-záéíóúñ]*\s+(a|al)(?![a-záéíóúñ])/]],
+   m:'Tendrías que encargarte de pagarle a Carmen lo que le debes cuanto antes.'},
+  {to:'A Beto (el camarero)',use:'«Deberías…» + acostumbrarse a / fijarse en',
+   ck:[['«Deberías»',/deber[ií]as/],['acostumbrarse a',/acost[uú]mbr[a-záéíóúñ]*\s+(a|al)(?![a-záéíóúñ])/],['fijarse en',/f[ií]j[a-záéíóúñ]*\s+(m[aá]s\s+)?en(?![a-záéíóúñ])/]],
+   m:'Deberías acostumbrarte a revisar los bolsillos y fijarte más en dónde dejas las llaves.'},
+  {to:'A Sofía (la influencer)',use:'«Yo que tú…» + dejar de / burlarse de',
+   ck:[['«Yo que tú»',/yo que t[uú]/],['Condicional (-ría)',/[a-záéíóúñ]+r[ií]a(?![a-záéíóúñ])/],['dejar de',/d[eé]j[a-záéíóúñ]*\s+de(?![a-záéíóúñ])/],['burlarse de',/b[uú]rl[a-záéíóúñ]*\s+del?(?![a-záéíóúñ])/]],
+   m:'Yo que tú, dejaría de burlarme de la comida en las redes: el chef también tiene seguidores.'}];
+ let val={},shown=false;
+ const marks=k=>{const v=(val[k]||'').toLowerCase();return A[k].ck.map(c=>c[1].test(v))};
+ const ex={id:'e10',stage:'Этап 4 · советы',mech:'Механика: свободное письмо с чек-листом',title:'Ronda de consejos finales',
+  instr:'Дайте совет каждому герою. Используйте структуру и глаголы из подсказки: галочки в чек-листе загорятся сами, пока вы пишете. Одного верного ответа здесь нет, поэтому в конце сравните себя с образцом. Например: <i>Yo que tú, <b>dejaría de</b> quejarme tanto.</i>',
+  body(){return A.map((a,k)=>{const m=marks(k);return '<div class="adv"><div class="to">'+a.to+'</div><div class="use">'+a.use+'</div><textarea data-k="'+k+'" rows="3" placeholder="Yo que tú…">'+esc(val[k]||'')+'</textarea><div class="ck" data-ck="'+k+'">'+a.ck.map((c,j)=>'<span class="'+(m[j]?'on':'')+'">'+c[0]+'</span>').join('')+'</div>'+(shown?'<div class="model">'+a.m+'</div>':'')+'</div>'}).join('')},
+  bind(root){root.addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;const k=+t.dataset.k;val[k]=t.value;const m=marks(k);$$('span',root.querySelector('[data-ck="'+k+'"]')).forEach((s,j)=>s.classList.toggle('on',m[j]))})},
+  check(){if(!A.some((_,k)=>(val[k]||'').trim()))return{err:'Сначала напишите хотя бы один совет'};let ok=0,total=0;A.forEach((_,k)=>{const m=marks(k);total+=m.length;ok+=m.filter(Boolean).length});
+   return{ok,total,extra:' пунктов чек-листа. Грамматику и смысл сверьте с образцами: «Показать ответы и пояснения».'}},
+  show(){shown=true;return '<div class="razbor"><h4>Образцы</h4><p>Ваши советы могут быть другими — главное, чтобы были структура совета, Condicional после «Yo que tú» и верные предлоги.</p></div>'},
+  reset(){val={};shown=false}};
+ shell(ex)})();
+
+/* ================= ярлыки и прогресс ================= */
+const hb=$('#hints');if(P.nohints){hb.checked=false;$('#exs').classList.add('nohints')}
+hb.onchange=()=>{$('#exs').classList.toggle('nohints',!hb.checked);P.nohints=!hb.checked;saveP()};
+updProg();
+</script>
+</body>
+</html>
